@@ -13,6 +13,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c1820;--surface:#12232e;--ink:#e6eff4;--muted:#9ab0bc;--green:#5db4e3;--green-d:#0d3d5a;--on-brand:#04202f;--brass:#8fd0f2;--on-brass:#04202f;--line:#223a49;--soft:#16303f;--bad:#ef8a80;--ok:#6fd0a0;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Hind Siliguri",system-ui,sans-serif}
 h1,h2,h3,h4{font-family:inherit;font-weight:700;line-height:1.35;margin:0 0 .5em;text-wrap:balance}
 h2{font-size:1.7rem;color:var(--green)} h3{font-size:1.15rem}
@@ -87,6 +88,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 footer{background:var(--green-d);color:#d6e3da;padding:28px 0;font-size:.92rem}
 footer a{color:#f2d98e}
+.f-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.f-cta a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.9rem;font-weight:500}
+.f-cta a:hover{background:var(--green);border-color:var(--green);color:#fff}
 </style>
 </head>
 <body>
@@ -96,15 +100,21 @@ footer a{color:#f2d98e}
   <nav aria-label="প্রধান মেনু" id="nav">
     <a href="#home" data-p="home">হোম</a><a href="#about" data-p="about">পরিচিতি</a><a href="#classes" data-p="classes">বিভাগ</a><a href="#teachers" data-p="teachers">শিক্ষক-শিক্ষিকা</a>
     <a href="#admission" data-p="admission">ভর্তি</a><a href="#results" data-p="results">ফলাফল</a><a href="#notice" data-p="notice">নোটিশ</a>
-    <a href="#contact" data-p="contact">যোগাযোগ</a><a href="#donate" data-p="donate" class="don">দান করুন</a><a href="#admin" data-p="admin">পরিচালনা</a>
+    <a href="#contact" data-p="contact">যোগাযোগ</a><a href="#donate" data-p="donate" class="don">দান করুন</a><a href="#admin" data-p="admin" id="navAdmin" hidden>পরিচালনা</a>
   </nav>
 </div></header>
 
 <main class="wrap" id="app"></main>
 
-<footer><div class="wrap" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="logo.png" alt="" width="64" height="69" style="background:#fff;border-radius:10px"><div>
+<footer><div class="wrap" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><img src="logo.png" alt="" width="64" height="69" style="background:#fff;border-radius:10px"><div>
   <b style="color:#fff">জামেয়া মদিনাতুল উলুম মহিলা মাদ্রাসা</b> · হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট<br>
-  মুহতামিম: ০১৭৪৭-২৭৩৮৩৫ · ইমেইল: এখানে যোগ হবে · অফিস সময়: শনি–বৃহস্পতি, সকাল ৮টা–দুপুর ২টা
+  মুহতামিম: ০১৭৪৭-২৭৩৮৩৫ · ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত
+  <div class="f-cta" aria-label="দ্রুত যোগাযোগ">
+    <a href="https://wa.me/8801747273835" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+    <!-- নিচে আপনার আসল ফেসবুক পেজের লিংক ও ইমেইল বসান -->
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+    <a href="mailto:example@gmail.com">ইমেইল</a>
+  </div>
 </div></div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -166,7 +176,7 @@ put("home",'<div style="margin:-32px -18px 28px"><div class="hero"><div class="w
 
 put("about",'<h2>মাদ্রাসা পরিচিতি</h2><div class="grid"><div class="card"><h3>ইতিহাস</h3><p>মাদ্রাসাটি ২০১৬ খ্রিষ্টাব্দ (১৪৩৭ হিজরি) সালে হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেটে প্রতিষ্ঠিত হয়। প্রতিষ্ঠাতা ও শুরুর গল্প এখানে যোগ হবে।</p></div><div class="card"><h3>লক্ষ্য ও উদ্দেশ্য</h3><ul class="tick"><li>আদর্শ দ্বীনি ও নৈতিক শিক্ষার সমন্বয়</li><li>চরিত্র গঠন ও পর্দার পরিবেশ</li><li>দক্ষ মহিলা আলিমা তৈরি</li></ul></div><div class="card"><h3>আমাদের ব্যবস্থা</h3><ul class="tick"><li>শুধু মহিলা শিক্ষিকা ও ছাত্রী</li><li>অনাবাসিক (দিবা) ব্যবস্থা, বোর্ডিং এখনো নেই</li><li>নিরাপদ ও পর্দাসম্মত ভবন</li><li>জ্ঞান, আমল ও চরিত্র গঠনে গুরুত্ব</li></ul></div><div class="card"><h3>অনুমোদন</h3><p>বেফাক বোর্ডের অধীনে নিবন্ধিত। মারকায কোড: <b>B00004375</b>। সর্বোচ্চ মারহালা: ফযীলত (দরসিয়াত স্তর)।</p><h3 style="margin-top:14px">মুহতামিম (প্রতিষ্ঠাতা পরিচালক)</h3><p>মোবাইল: <b>০১৭৪৭-২৭৩৮৩৫</b></p></div></div>');
 
-put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p>শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।</p><p class="small muted">সময়: সকাল ৮টা–দুপুর ১২টা</p></div><div class="card"><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।</p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div><p class="small muted">শ্রেণি ও কিতাবের নাম পরিচালনা প্যানেলের "শ্রেণি ও কিতাব" ট্যাব থেকে নিজে বদলানো যায়।</p>');
+put("classes",'<h2>শিক্ষা বিভাগ</h2><div class="grid"><div class="card"><h3>নূরানী বিভাগ</h3><p>শিশু ও প্রাথমিক স্তরের ছাত্রীদের জন্য। বিশুদ্ধ তিলাওয়াত, দুআ ও মাসায়িল, বাংলা ও গণিত।</p><p class="small muted">সময়: সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div><div class="card"><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি, তাফসীর, হাদীস ও ফিকহ। জামাতসমূহের তালিকা নিচে দেওয়া আছে।</p></div></div><h3 style="margin-top:26px">শ্রেণি/জামাত ও কিতাবসমূহ</h3><div class="card tbl"><table><thead><tr><th>শ্রেণি/জামাত</th><th>কিতাব ও বিষয়</th></tr></thead><tbody id="subjTbl"></tbody></table></div>');
 
 put("admission",'<h2>অনলাইন ভর্তি ফরম</h2><p class="muted">মাদ্রাসা অনাবাসিক। অভিভাবক সব তথ্য দিয়ে আবেদন করুন। আবেদন নম্বর দিয়ে পরে অবস্থা দেখা যাবে।</p>'+
 '<form class="f card" id="admForm"><div><label for="a_name">ছাত্রীর নাম *</label><input id="a_name" required></div><div><label for="a_dob">জন্ম তারিখ *</label><input id="a_dob" type="date" required></div>'+
@@ -181,10 +191,10 @@ put("results",'<h2>পরীক্ষার ফলাফল</h2><p class="muted"
 
 put("notice",'<h2>নোটিশ বোর্ড</h2><div id="allNotices"></div>');
 
-put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><p class="muted">নাম ও পদবি পরিচালনা প্যানেল থেকে যোগ ও পরিবর্তন করা যাবে।</p><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
+put("teachers",'<h2>শিক্ষক-শিক্ষিকা</h2><h3>শিক্ষিকাবৃন্দ</h3><div class="grid" id="tcF"></div><h3 style="margin-top:26px">শিক্ষকবৃন্দ</h3><div class="grid" id="tcM"></div>');
 
 put("contact",'<h2>অভিভাবকের সঙ্গে যোগাযোগ</h2><div class="grid"><div><form class="f card" id="conForm" style="grid-template-columns:1fr"><div><label for="c_name">অভিভাবকের নাম *</label><input id="c_name" required></div><div><label for="c_stu">ছাত্রীর নাম ও শ্রেণি</label><input id="c_stu"></div><div><label for="c_phone">মোবাইল *</label><input id="c_phone" inputmode="numeric" required></div><div><label for="c_to">কার কাছে?</label><select id="c_to"><option>অফিস</option><option>শ্রেণি শিক্ষিকা</option><option>মুহতামিমা</option><option>হিসাব বিভাগ</option></select></div><div><label for="c_msg">বার্তা *</label><textarea id="c_msg" required></textarea></div><button class="btn" type="submit" id="conBtn">বার্তা পাঠান</button></form><div id="conOut"></div></div>'+
-'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b>০১৭৪৭-২৭৩৮৩৫</b><br>ইমেইল: এখানে যোগ হবে</p><p>ঠিকানা: হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p class="small muted">এখানে গুগল ম্যাপের লিংক ও ফেসবুক পেজের লিংক বসবে।</p></div></div>');
+'<div class="card"><h3>সরাসরি যোগাযোগ</h3><p>মুহতামিম (প্রতিষ্ঠাতা পরিচালক):<br><b>০১৭৪৭-২৭৩৮৩৫</b></p><p>ঠিকানা: হামছাপুর, মাকড়সী, কালীগঞ্জ, বালাগঞ্জ, সিলেট</p><p class="small muted">ক্লাসের সময়: শনি–বৃহস্পতি, সকাল ১০টা–বিকাল ৩:৩০ পর্যন্ত</p></div></div>');
 
 put("donate",'<h2>দান ও সদকা</h2><p class="muted">আপনার দান মাদ্রাসার ছাত্রীদের শিক্ষা, ভবন ও এতিম ছাত্রীদের সহায়তায় ব্যবহৃত হবে। আল্লাহ কবুল করুন।</p>'+
 '<div class="grid"><div class="card"><h3>দানের খাত</h3><div class="chips" id="dFund"></div><h3 style="margin-top:18px">পরিমাণ (টাকা)</h3><div class="chips" id="dAmt"></div><div style="margin-top:12px"><label for="d_amt">অন্য পরিমাণ</label><input id="d_amt" inputmode="numeric" placeholder="যেমন: ১০০০"></div></div>'+
@@ -645,6 +655,8 @@ function adminView(){
 
 auth.onAuthStateChanged(function(user){
   currentUser=user;
+  var navAdm=$("#navAdmin");
+  if(navAdm)navAdm.hidden=!user;
   if(user){
     var host=$("#adminHost");
     if(host)host.innerHTML='<div class="msg">ডাটাবেস থেকে তথ্য লোড হচ্ছে...</div>';
